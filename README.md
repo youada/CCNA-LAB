@@ -16,6 +16,9 @@
 
 Tous les labs avec leur **schéma de topologie**, l'énoncé, les vérifications et les solutions, navigables lab par lab.
 
+### 🎮 Simulateur IOS dans le navigateur
+Pas de Packet Tracer sous la main ? Le [simulateur](simulateur/) (en ligne : [youada.github.io/ccna-lab/simulateur](https://youada.github.io/ccna-lab/simulateur/)) permet de pratiquer **15 labs guidés**, un **dépannage aléatoire** et un bac à sable : console IOS avec complétion, VLAN, trunks, OSPF, DHCP, NAT, ACL, port-security… Les étapes se valident automatiquement.
+
 ![Topologie du projet final NetCorp](capstone-entreprise/images/topologie.png)
 
 ## 📊 Le projet en chiffres
@@ -31,6 +34,7 @@ Tous les labs avec leur **schéma de topologie**, l'énoncé, les vérifications
 - **Sécurité** : durcissement des équipements, ACL standard et étendues, port-security, DHCP snooping, DAI, AAA RADIUS/TACACS+, VPN IPsec, WPA2-Enterprise
 - **Sans-fil** : WLC, LAP, WLAN sécurisés
 - **Automatisation** : API REST/JSON, contrôleur SDN, Python, Jinja2, Ansible, Netmiko, Terraform
+- **Développement** : simulateur réseau en JavaScript (parseur IOS, moteur L2/L3) exécuté dans le navigateur
 - **Méthode** : plan d'adressage VLSM, dossier de conception, plan de tests, troubleshooting structuré et journal d'incident
 
 ## 🎯 Objectifs
