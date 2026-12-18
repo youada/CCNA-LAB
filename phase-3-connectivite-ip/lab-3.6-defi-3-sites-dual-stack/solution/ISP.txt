@@ -1,0 +1,15 @@
+enable
+configure terminal
+hostname ISP
+ipv6 unicast-routing
+interface GigabitEthernet0/0/0
+ ip address 203.0.113.1 255.255.255.252
+ ipv6 address 2001:db8:ffff::1/64
+ no shutdown
+interface Loopback0
+ ip address 8.8.8.8 255.255.255.255
+ ipv6 address 2001:4860:4860::8888/128
+ip route 10.0.0.0 255.0.0.0 203.0.113.2
+ipv6 route 2001:db8:acad::/48 2001:db8:ffff::2
+end
+write memory

@@ -1,0 +1,46 @@
+! ===== Baseline de sécurité (R1-EDGE, DSW1, ASW1) =====
+configure terminal
+security passwords min-length 10
+enable algorithm-type scrypt secret Class12345!
+!   (si refusé par PT : enable secret Class12345!)
+username admin privilege 15 algorithm-type scrypt secret Cisco12345!
+!   (si refusé par PT : username admin privilege 15 secret Cisco12345!)
+service password-encryption
+no ip http server
+no ip http secure-server
+login block-for 120 attempts 3 within 60
+login on-failure log
+login on-success log
+banner login ^
+AVERTISSEMENT : acces reserve aux personnes autorisees.
+Toute activite est journalisee. Tout acces non autorise fera l'objet de poursuites.
+^
+line console 0
+ login local
+ exec-timeout 5 0
+ logging synchronous
+line vty 0 15
+ login local
+ transport input ssh
+ access-class 10 in
+ exec-timeout 5 0
+end
+write memory
+!
+! ===== R1-EDGE uniquement =====
+configure terminal
+interface GigabitEthernet0/0/1
+ no cdp enable
+end
+!
+! ===== ASW1 : ports inutilisés =====
+configure terminal
+vlan 666
+ name BLACKHOLE
+interface range FastEthernet0/3 - 10 , FastEthernet0/12 - 23 , GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 666
+ switchport nonegotiate
+ shutdown
+end
+write memory

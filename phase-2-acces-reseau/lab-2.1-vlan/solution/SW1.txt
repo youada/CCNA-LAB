@@ -1,0 +1,47 @@
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+!
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 30
+ name SERVERS
+vlan 50
+ name VOICE
+vlan 99
+ name MGMT
+vlan 666
+ name BLACKHOLE
+!
+interface range FastEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+interface range FastEthernet0/11 - 12
+ switchport mode access
+ switchport access vlan 20
+interface FastEthernet0/21
+ switchport mode access
+ switchport access vlan 30
+interface FastEthernet0/5
+ description IP-PHONE1 + PC5
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 50
+ mls qos trust cos
+!
+interface range FastEthernet0/3 - 4 , FastEthernet0/6 - 10 , FastEthernet0/13 - 20 , FastEthernet0/22 - 24 , GigabitEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 666
+ shutdown
+!
+interface Vlan99
+ ip address 192.168.99.254 255.255.255.0
+ no shutdown
+interface Vlan1
+ no ip address
+ shutdown
+end
+write memory

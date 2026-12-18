@@ -1,0 +1,39 @@
+enable
+configure terminal
+hostname ASW1
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+spanning-tree portfast bpduguard default
+errdisable recovery cause bpduguard
+errdisable recovery interval 60
+!
+interface range GigabitEthernet0/1 - 2
+ description UPLINKS DSW1/DSW2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end
+write memory

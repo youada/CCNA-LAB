@@ -1,0 +1,40 @@
+enable
+configure terminal
+hostname BR-R
+no ip domain-lookup
+enable secret class
+service password-encryption
+interface GigabitEthernet0/0/0
+ description LAN-BR
+ ip address 10.20.10.1 255.255.255.0
+ ip nat inside
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TO-ISP
+ ip address 203.0.113.6 255.255.255.252
+ ip nat outside
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.5
+!
+ip access-list extended NAT-BR
+ deny ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+ permit ip 10.20.0.0 0.0.255.255 any
+ip nat inside source list NAT-BR interface GigabitEthernet0/0/1 overload
+!
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto isakmp key VpnKey2026! address 203.0.113.2
+crypto ipsec transform-set TS-AES esp-aes 256 esp-sha-hmac
+access-list 110 permit ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set TS-AES
+ match address 110
+interface GigabitEthernet0/0/1
+ crypto map VPN-MAP
+end
+write memory

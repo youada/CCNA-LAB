@@ -1,0 +1,25 @@
+configure terminal
+interface GigabitEthernet0/0/0
+ ip nat inside
+interface GigabitEthernet0/0/2
+ ip nat inside
+interface GigabitEthernet0/0/1
+ ip nat outside
+!
+! 1) NAT statique - serveur DMZ
+ip nat inside source static 172.16.0.10 198.51.100.10
+!
+! 2) NAT dynamique - VLAN 20
+ip access-list standard NAT-STAFF
+ permit 10.10.20.0 0.0.0.255
+ip nat pool POOL-STAFF 198.51.100.20 198.51.100.30 netmask 255.255.255.0
+ip nat inside source list NAT-STAFF pool POOL-STAFF
+!
+! 3) PAT - le reste du réseau interne
+ip access-list standard NAT-PAT
+ permit 10.10.10.0 0.0.0.255
+ permit 10.10.30.0 0.0.0.255
+ permit 10.10.99.0 0.0.0.255
+ip nat inside source list NAT-PAT interface GigabitEthernet0/0/1 overload
+end
+write memory

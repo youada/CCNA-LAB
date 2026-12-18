@@ -1,0 +1,18 @@
+enable
+configure terminal
+hostname ISP
+interface GigabitEthernet0/0/0
+ description TO-R1-EDGE
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0/1
+ description INTERNET (SRV-EXT)
+ ip address 8.8.8.1 255.255.255.0
+ no shutdown
+! Pool public du client (pour NAT statique/dynamique au lab 4.2)
+ip route 198.51.100.0 255.255.255.0 203.0.113.2
+! Route de retour TEMPORAIRE (supprimée au lab 4.2)
+ip route 10.0.0.0 255.0.0.0 203.0.113.2
+ip route 172.16.0.0 255.255.255.0 203.0.113.2
+end
+write memory

@@ -1,0 +1,20 @@
+# Inventaire Ansible NetCorp (adapter les IP pour un lab réel / sandbox DevNet)
+all:
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+    ansible_user: admin
+    ansible_password: "{{ vault_admin_password }}"   # ansible-vault, jamais en clair
+    ansible_become: true
+    ansible_become_method: enable
+    ansible_become_password: "{{ vault_enable_password }}"
+  children:
+    routers:
+      hosts:
+        R1-EDGE: { ansible_host: 10.255.255.1 }
+    distribution:
+      hosts:
+        DSW1: { ansible_host: 10.10.99.1 }
+    access:
+      hosts:
+        ASW1: { ansible_host: 10.10.99.251 }

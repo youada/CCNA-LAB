@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname R3
+interface GigabitEthernet0/0/0
+ description TO-R1
+ ip address 10.255.255.6 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TO-R2
+ ip address 10.255.255.10 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0/2
+ description LAN-R3
+ ip address 10.3.0.1 255.255.255.0
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0 10.255.255.5
+ip route 0.0.0.0 0.0.0.0 10.255.255.9 5
+ip route 10.2.0.0 255.255.255.0 10.255.255.9
+ip route 10.2.0.100 255.255.255.255 10.255.255.5
+end
+write memory

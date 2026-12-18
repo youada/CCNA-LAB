@@ -1,0 +1,124 @@
+! Appliquer d'abord 00-baseline-commune.txt (hostname HQ-R1)
+! Licence : license boot level securityk9 (ou équivalent selon PT) + reload si "crypto" est absent
+enable
+configure terminal
+hostname HQ-R1
+ipv6 unicast-routing
+!
+! ===== Interfaces =====
+interface GigabitEthernet0/0/0
+ description OUTSIDE TO-ISP
+ ip address 203.0.113.2 255.255.255.252
+ ipv6 address 2001:db8:ffff:1::2/64
+ ip nat outside
+ no cdp enable
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TRANSIT VLAN900 TO-HQ-DSW1-G1/0/24
+ ip address 10.255.255.1 255.255.255.248
+ ipv6 address 2001:db8:acad:900::1/64
+ ip ospf priority 255
+ ip nat inside
+ no shutdown
+interface GigabitEthernet0/0/2
+ description DMZ
+ ip address 172.16.0.1 255.255.255.0
+ ip nat inside
+ no shutdown
+!
+! ===== Routage =====
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 10000
+ network 10.255.255.0 0.0.0.7 area 0
+ default-information originate
+ipv6 route ::/0 2001:db8:ffff:1::1
+ipv6 route 2001:db8:acad:10::/64 2001:db8:acad:900::2
+ipv6 route 2001:db8:acad:10::/64 2001:db8:acad:900::3 5
+ipv6 route 2001:db8:acad:30::/64 2001:db8:acad:900::2
+ipv6 route 2001:db8:acad:30::/64 2001:db8:acad:900::3 5
+!
+! ===== DHCP centralisé =====
+ip dhcp excluded-address 10.10.10.1 10.10.10.49
+ip dhcp excluded-address 10.10.20.1 10.10.20.49
+ip dhcp excluded-address 10.10.40.1 10.10.40.49
+ip dhcp excluded-address 10.10.41.1 10.10.41.49
+ip dhcp excluded-address 10.10.99.1 10.10.99.49
+ip dhcp excluded-address 10.10.99.100 10.10.99.254
+ip dhcp pool USERS
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.30.10
+ domain-name netcorp.local
+ip dhcp pool VOICE
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.30.10
+ option 150 ip 10.10.30.20
+ip dhcp pool WIFI-STAFF
+ network 10.10.40.0 255.255.255.0
+ default-router 10.10.40.1
+ dns-server 10.10.30.10
+ip dhcp pool WIFI-GUEST
+ network 10.10.41.0 255.255.255.0
+ default-router 10.10.41.1
+ dns-server 8.8.8.8
+ip dhcp pool MGMT-AP
+ network 10.10.99.0 255.255.255.0
+ default-router 10.10.99.1
+!
+! ===== NAT =====
+ip nat inside source static 172.16.0.10 198.51.100.10
+ip access-list extended NAT-PAT
+ deny ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.0.0 0.0.255.255 any
+ip nat inside source list NAT-PAT interface GigabitEthernet0/0/0 overload
+!
+! ===== VPN IPsec vers BR-R1 =====
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto isakmp key VpnKey2026! address 203.0.113.6
+crypto ipsec transform-set TS-AES esp-aes 256 esp-sha-hmac
+access-list 110 permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 203.0.113.6
+ set transform-set TS-AES
+ match address 110
+interface GigabitEthernet0/0/0
+ crypto map VPN-MAP
+!
+! ===== ACL =====
+ip access-list extended OUTSIDE-IN
+ 10 permit tcp any host 198.51.100.10 eq www
+ 20 permit tcp any any established
+ 30 permit udp host 8.8.8.8 eq domain any
+ 40 permit icmp any any echo-reply
+ 50 permit icmp any any unreachable
+ 60 permit icmp any any time-exceeded
+ 70 permit udp host 203.0.113.6 host 203.0.113.2 eq isakmp
+ 75 permit esp host 203.0.113.6 host 203.0.113.2
+ 80 permit ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+ 1000 deny ip any any log
+ip access-list extended DMZ-IN
+ 10 permit tcp host 172.16.0.10 eq www 10.0.0.0 0.255.255.255 established
+ 20 deny ip any 10.0.0.0 0.255.255.255 log
+ 30 permit ip 172.16.0.0 0.0.0.255 any
+interface GigabitEthernet0/0/0
+ ip access-group OUTSIDE-IN in
+interface GigabitEthernet0/0/2
+ ip access-group DMZ-IN in
+!
+! ===== AAA TACACS+ =====
+aaa new-model
+tacacs-server host 10.10.30.30 key TacacsKey123
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+line vty 0 4
+ login authentication default
+end
+write memory

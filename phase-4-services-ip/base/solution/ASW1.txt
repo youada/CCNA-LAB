@@ -1,0 +1,36 @@
+enable
+configure terminal
+hostname ASW1
+no ip domain-lookup
+enable secret class
+service password-encryption
+vlan 10
+ name USERS
+vlan 20
+ name STAFF
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+interface range FastEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+interface FastEthernet0/11
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+interface FastEthernet0/24
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+interface Vlan99
+ ip address 10.10.99.251 255.255.255.0
+ no shutdown
+ip default-gateway 10.10.99.1
+end
+write memory

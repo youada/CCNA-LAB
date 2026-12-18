@@ -1,0 +1,38 @@
+# Source de vérité : switches d'accès NetCorp (HQ)
+defaults:
+  domain: netcorp.local
+  ntp_server: 10.10.30.20
+  syslog_server: 10.10.30.20
+  mgmt_vlan: 99
+  mgmt_gateway: 10.10.99.1
+  native_vlan: 999
+  blackhole_vlan: 666
+  vlans:
+    10: USERS
+    20: VOICE
+    30: SERVERS
+    40: WIFI
+    99: MGMT
+    666: BLACKHOLE
+    999: NATIVE
+
+switches:
+  - hostname: HQ-ASW1
+    mgmt_ip: 10.10.99.251
+    uplinks: [GigabitEthernet0/1, GigabitEthernet0/2]
+    access_ports:
+      - { range: "FastEthernet0/1 - 12", vlan: 10, voice: 20 }
+      - { range: "FastEthernet0/13 - 20", vlan: 10 }
+    unused: "FastEthernet0/21 - 24"
+  - hostname: HQ-ASW2
+    mgmt_ip: 10.10.99.252
+    uplinks: [GigabitEthernet0/1, GigabitEthernet0/2]
+    access_ports:
+      - { range: "FastEthernet0/1 - 20", vlan: 10, voice: 20 }
+    unused: "FastEthernet0/21 - 24"
+  - hostname: HQ-ASW3
+    mgmt_ip: 10.10.99.253
+    uplinks: [GigabitEthernet0/1, GigabitEthernet0/2]
+    access_ports:
+      - { range: "FastEthernet0/1 - 8", vlan: 40 }
+    unused: "FastEthernet0/9 - 24"

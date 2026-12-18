@@ -1,0 +1,28 @@
+---
+- name: Standardiser VLAN, NTP et Syslog sur les switches NetCorp
+  hosts: distribution:access
+  gather_facts: false
+  vars:
+    vlans:
+      - { vlan_id: 10, name: USERS }
+      - { vlan_id: 20, name: STAFF }
+      - { vlan_id: 30, name: SERVERS }
+      - { vlan_id: 99, name: MGMT }
+      - { vlan_id: 666, name: BLACKHOLE }
+      - { vlan_id: 999, name: NATIVE }
+  tasks:
+    - name: VLANs (état désiré, idempotent)
+      cisco.ios.ios_vlans:
+        config: "{{ vlans }}"
+        state: merged
+
+    - name: NTP et Syslog
+      cisco.ios.ios_config:
+        lines:
+          - ntp server 10.10.30.20
+          - logging host 10.10.30.20
+          - service timestamps log datetime msec
+
+    - name: Sauvegarder si modifié
+      cisco.ios.ios_config:
+        save_when: modified

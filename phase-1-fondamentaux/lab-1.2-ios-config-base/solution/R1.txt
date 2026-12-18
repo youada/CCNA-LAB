@@ -1,0 +1,24 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acces reserve au personnel autorise#
+!
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exec-timeout 5 0
+line vty 0 4
+ password cisco
+ login
+ transport input telnet
+!
+interface GigabitEthernet0/0/1
+ description TO-SW1-Fa0/24
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config

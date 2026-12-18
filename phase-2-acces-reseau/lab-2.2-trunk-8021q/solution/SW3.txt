@@ -1,0 +1,33 @@
+enable
+configure terminal
+hostname SW3
+no ip domain-lookup
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 30
+ name SERVERS
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+!
+interface Vlan99
+ ip address 192.168.99.253 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+interface FastEthernet0/21
+ switchport mode access
+ switchport access vlan 30
+interface GigabitEthernet0/1
+ description TRUNK TO-SW2-G0/2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,99
+ switchport nonegotiate
+end
+write memory

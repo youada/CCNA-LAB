@@ -1,0 +1,34 @@
+enable
+configure terminal
+hostname SW1
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 30
+ name SERVERS
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+interface FastEthernet0/11
+ switchport mode access
+ switchport access vlan 20
+interface FastEthernet0/21
+ switchport mode access
+ switchport access vlan 30
+interface GigabitEthernet0/1
+ description TRUNK UPLINK
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,99,999
+ switchport nonegotiate
+interface Vlan99
+ ip address 192.168.99.254 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+end
+write memory

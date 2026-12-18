@@ -1,0 +1,15 @@
+{
+  "site": "HQ",
+  "domain": "netcorp.local",
+  "devices": [
+    {"hostname": "R1-EDGE", "role": "edge-router", "mgmt_ip": "10.255.255.1", "vlans": []},
+    {"hostname": "DSW1", "role": "distribution-l3", "mgmt_ip": "10.10.99.1", "vlans": [10, 20, 30, 99, 999]},
+    {"hostname": "ASW1", "role": "access", "mgmt_ip": "10.10.99.251", "vlans": [10, 20, 99, 999]}
+  ],
+  "vlans": [
+    {"id": 10, "name": "USERS", "subnet": "10.10.10.0/24"},
+    {"id": 20, "name": "STAFF", "subnet": "10.10.20.0/24"},
+    {"id": 30, "name": "SERVERS", "subnet": "10.10.30.0/24"},
+    {"id": 99, "name": "MGMT", "subnet": "10.10.99.0/24"}
+  ]
+}

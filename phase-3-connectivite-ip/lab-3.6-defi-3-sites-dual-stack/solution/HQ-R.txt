@@ -1,0 +1,29 @@
+enable
+configure terminal
+hostname HQ-R
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #HQ-R - Acces reserve#
+ipv6 unicast-routing
+interface GigabitEthernet0/0/0
+ description TO-HQ-CORE-G1/0/24
+ ip address 10.255.255.14 255.255.255.252
+ ip ospf network point-to-point
+ ipv6 address 2001:db8:acad:ff04::2/64
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TO-ISP
+ ip address 203.0.113.2 255.255.255.252
+ ipv6 address 2001:db8:ffff::2/64
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ipv6 route ::/0 2001:db8:ffff::1
+ipv6 route 2001:db8:acad::/48 2001:db8:acad:ff04::1
+router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 10000
+ network 10.255.255.12 0.0.0.3 area 0
+ default-information originate
+end
+write memory

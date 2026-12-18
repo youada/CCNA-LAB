@@ -1,0 +1,79 @@
+! ===== HQ-ASW1 — généré automatiquement, ne pas éditer à la main =====
+enable
+configure terminal
+hostname HQ-ASW1
+no ip domain-lookup
+ip domain-name netcorp.local
+service password-encryption
+service timestamps log datetime msec
+!
+vlan 10
+ name USERS
+vlan 20
+ name VOICE
+vlan 30
+ name SERVERS
+vlan 40
+ name WIFI
+vlan 99
+ name MGMT
+vlan 666
+ name BLACKHOLE
+vlan 999
+ name NATIVE
+!
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+spanning-tree portfast bpduguard default
+ip dhcp snooping
+ip dhcp snooping vlan 10,20,30,40
+no ip dhcp snooping information option
+!
+interface GigabitEthernet0/1
+ description UPLINK
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+ ip dhcp snooping trust
+interface GigabitEthernet0/2
+ description UPLINK
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+ ip dhcp snooping trust
+!
+interface range FastEthernet0/1 - 12
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 20
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 10
+ no shutdown
+interface range FastEthernet0/13 - 20
+ switchport mode access
+ switchport access vlan 10
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 10
+ no shutdown
+!
+interface range FastEthernet0/21 - 24
+ switchport mode access
+ switchport access vlan 666
+ shutdown
+!
+interface Vlan99
+ ip address 10.10.99.251 255.255.255.0
+ no shutdown
+ip default-gateway 10.10.99.1
+ntp server 10.10.30.20
+logging host 10.10.30.20
+end
+write memory

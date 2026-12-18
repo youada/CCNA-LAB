@@ -1,0 +1,31 @@
+configure terminal
+ip access-list extended OUTSIDE-IN
+ remark P3 - perimetre Internet
+ 10 permit tcp any host 198.51.100.10 eq www
+ 20 permit tcp any any established
+ 30 permit udp host 8.8.8.8 eq domain any
+ 40 permit icmp any any echo-reply
+ 50 permit icmp any any unreachable
+ 60 permit icmp any any time-exceeded
+ ! (lab 5.5 : ajouter ici udp 500, udp 4500 et esp depuis le pair VPN)
+ 1000 deny ip any any log
+!
+ip access-list extended DMZ-IN
+ remark P4 - la DMZ ne peut pas initier vers l'interne
+ 10 permit tcp host 172.16.0.10 eq www 10.0.0.0 0.255.255.255 established
+ 20 deny ip any 10.0.0.0 0.255.255.255 log
+ 30 permit ip 172.16.0.0 0.0.0.255 any
+!
+interface GigabitEthernet0/0/1
+ ip access-group OUTSIDE-IN in
+interface GigabitEthernet0/0/2
+ ip access-group DMZ-IN in
+!
+! P5 - IPv6 (bonus)
+ipv6 access-list DMZ-V6-OUT
+ deny tcp any 2001:db8:acad:172::/64 eq telnet
+ permit ipv6 any any
+interface GigabitEthernet0/0/2
+ ipv6 traffic-filter DMZ-V6-OUT out
+end
+write memory

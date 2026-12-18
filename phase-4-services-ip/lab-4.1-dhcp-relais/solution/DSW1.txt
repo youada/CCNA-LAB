@@ -1,0 +1,7 @@
+configure terminal
+interface Vlan10
+ ip helper-address 10.255.255.1
+interface Vlan20
+ ip helper-address 10.10.30.10
+end
+write memory

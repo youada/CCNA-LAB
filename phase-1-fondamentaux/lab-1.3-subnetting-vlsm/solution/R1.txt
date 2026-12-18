@@ -1,0 +1,21 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0/0
+ description LAN-A Ventes /25
+ ip address 192.168.50.1 255.255.255.128
+ no shutdown
+interface GigabitEthernet0/0/1
+ description LAN-B Compta /26
+ ip address 192.168.50.129 255.255.255.192
+ no shutdown
+interface GigabitEthernet0/0/2
+ description WAN TO-R2
+ ip address 192.168.50.241 255.255.255.252
+ no shutdown
+!
+! LAN-C (.192/27) + LAN-D (.224/28) = 192.168.50.192/26
+ip route 192.168.50.192 255.255.255.192 192.168.50.242
+end
+write memory

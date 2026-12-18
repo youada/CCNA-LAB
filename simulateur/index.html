@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA Lab Simulator — Home Lab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="logo">⌁</span> CCNA Lab Simulator <span class="sub">— hors-ligne, sans Packet Tracer</span></div>
+  <button id="btnLabs" class="btn primary">📚 Labs</button>
+  <div id="labTitle" class="labtitle"></div>
+  <div class="spacer"></div>
+  <label class="chk"><input type="checkbox" id="chkPorts" checked> Ports</label>
+  <button id="btnExport" class="btn" title="Exporter la topologie et la configuration (JSON)">💾 Exporter</button>
+  <button id="btnImport" class="btn" title="Importer un fichier exporté">📂 Importer</button>
+  <button id="btnHelp" class="btn">❓ Aide</button>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+</header>
+
+<main id="app">
+  <aside id="labPanel"></aside>
+  <div id="splitV" class="splitter v"></div>
+  <section id="work">
+    <div id="toolbar">
+      <span class="tl">Ajouter :</span>
+      <button class="tool" data-add="router" title="Routeur Cisco ISR4331 (G0/0/0-2)">🛜 Routeur</button>
+      <button class="tool" data-add="switch" title="Switch Cisco 2960-24TT (Fa0/1-24, G0/1-2)">🔀 Switch 2960</button>
+      <button class="tool" data-add="l3switch" title="Switch multicouche Cisco 3650-24PS (G1/0/1-24)">🧱 Switch L3 3650</button>
+      <button class="tool" data-add="pc" title="PC">🖥️ PC</button>
+      <button class="tool" data-add="server" title="Serveur (DHCP, DNS, HTTP, FTP)">🗄️ Serveur</button>
+      <span class="sep"></span>
+      <button class="tool" id="toolCable" title="Câbler deux équipements (Échap pour annuler)">🔌 Câble</button>
+      <button class="tool" id="toolDelete" title="Supprimer un équipement ou un câble">🗑️ Supprimer</button>
+      <span id="hint" class="hint"></span>
+    </div>
+    <div id="topoWrap"><svg id="topo" xmlns="http://www.w3.org/2000/svg"></svg><div id="portMenu" class="popup" hidden></div><div id="ctxMenu" class="popup" hidden></div></div>
+    <div id="splitH" class="splitter h"></div>
+    <div id="consoles">
+      <div id="tabs"><span class="empty">Double-cliquez sur un équipement pour ouvrir sa console (IOS) ou son bureau (PC/serveur).</span></div>
+      <div id="tabBody"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden><div class="modal-box"><button class="modal-x" title="Fermer">✕</button><div class="modal-body"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/util.js"></script>
+<script src="js/model.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ios-parser.js"></script>
+<script src="js/ios-session.js"></script>
+<script src="js/ios-config.js"></script>
+<script src="js/ios-cmds.js"></script>
+<script src="js/ios-show.js"></script>
+<script src="js/host.js"></script>
+<script src="js/solutions.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

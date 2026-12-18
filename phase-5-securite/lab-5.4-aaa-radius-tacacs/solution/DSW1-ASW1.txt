@@ -1,0 +1,14 @@
+configure terminal
+username admin privilege 15 secret Cisco12345!
+aaa new-model
+radius-server host 10.10.30.30 key RadiusKey123
+! Syntaxe IOS récente (si supportée) :
+! radius server SRV-NMS
+!  address ipv4 10.10.30.30 auth-port 1812 acct-port 1813
+!  key RadiusKey123
+aaa authentication login default group radius local
+line vty 0 15
+ login authentication default
+ transport input ssh
+end
+write memory

@@ -1,0 +1,21 @@
+configure terminal
+no ip route 0.0.0.0 0.0.0.0 10.255.255.1
+no ip route 0.0.0.0 0.0.0.0 10.255.255.10 5
+no ip route 10.3.0.0 255.255.255.0 GigabitEthernet0/0/1 10.255.255.10
+!
+interface GigabitEthernet0/0/0
+ ip ospf network point-to-point
+interface GigabitEthernet0/0/1
+ ip ospf network point-to-point
+ ! Tâche 9 (ingénierie de trafic) :
+ ! ip ospf cost 100
+!
+router ospf 1
+ router-id 2.2.2.2
+ auto-cost reference-bandwidth 10000
+ network 10.255.255.0 0.0.0.3 area 0
+ network 10.255.255.8 0.0.0.3 area 0
+ network 10.2.0.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/0/2
+end
+write memory

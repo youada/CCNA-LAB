@@ -1,0 +1,75 @@
+! Appliquer d'abord 00-baseline-commune.txt (hostname BR-R1)
+enable
+configure terminal
+hostname BR-R1
+interface GigabitEthernet0/0/0
+ description OUTSIDE TO-ISP
+ ip address 203.0.113.6 255.255.255.252
+ ip nat outside
+ no cdp enable
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TRUNK TO-BR-ASW1
+ no shutdown
+interface GigabitEthernet0/0/1.110
+ description USERS
+ encapsulation dot1Q 110
+ ip address 10.20.10.1 255.255.255.0
+ ip nat inside
+interface GigabitEthernet0/0/1.199
+ description MGMT
+ encapsulation dot1Q 199
+ ip address 10.20.99.1 255.255.255.0
+ ip nat inside
+interface GigabitEthernet0/0/1.999
+ encapsulation dot1Q 999 native
+ip route 0.0.0.0 0.0.0.0 203.0.113.5
+!
+ip dhcp excluded-address 10.20.10.1 10.20.10.49
+ip dhcp pool BR-USERS
+ network 10.20.10.0 255.255.255.0
+ default-router 10.20.10.1
+ dns-server 10.10.30.10
+ domain-name netcorp.local
+!
+ip access-list extended NAT-BR
+ deny ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+ permit ip 10.20.0.0 0.0.255.255 any
+ip nat inside source list NAT-BR interface GigabitEthernet0/0/0 overload
+!
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto isakmp key VpnKey2026! address 203.0.113.2
+crypto ipsec transform-set TS-AES esp-aes 256 esp-sha-hmac
+access-list 110 permit ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set TS-AES
+ match address 110
+interface GigabitEthernet0/0/0
+ crypto map VPN-MAP
+!
+ip access-list extended BR-OUTSIDE-IN
+ 10 permit tcp any any established
+ 20 permit udp host 8.8.8.8 eq domain any
+ 30 permit icmp any any echo-reply
+ 40 permit icmp any any unreachable
+ 50 permit icmp any any time-exceeded
+ 60 permit udp host 203.0.113.2 host 203.0.113.6 eq isakmp
+ 65 permit esp host 203.0.113.2 host 203.0.113.6
+ 70 permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+ 1000 deny ip any any log
+interface GigabitEthernet0/0/0
+ ip access-group BR-OUTSIDE-IN in
+!
+! AAA : TACACS+ à travers le VPN, fallback local si le tunnel est down
+aaa new-model
+tacacs-server host 10.10.30.30 key TacacsKey123
+ip tacacs source-interface GigabitEthernet0/0/1.199
+aaa authentication login default group tacacs+ local
+end
+write memory

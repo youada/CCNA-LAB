@@ -1,0 +1,6 @@
+configure terminal
+no ip route 10.0.0.0 255.0.0.0 203.0.113.2
+no ip route 172.16.0.0 255.255.255.0 203.0.113.2
+! conservée : ip route 198.51.100.0 255.255.255.0 203.0.113.2
+end
+write memory

@@ -1,0 +1,12 @@
+configure terminal
+username admin privilege 15 secret Cisco12345!
+aaa new-model
+tacacs-server host 10.10.30.30 key TacacsKey123
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+line vty 0 4
+ login authentication default
+ transport input ssh
+end
+write memory

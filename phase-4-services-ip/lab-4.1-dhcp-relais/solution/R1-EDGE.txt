@@ -1,0 +1,21 @@
+configure terminal
+ip dhcp excluded-address 10.10.10.1 10.10.10.49
+ip dhcp excluded-address 10.10.10.251 10.10.10.254
+ip dhcp pool USERS
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.30.10
+ domain-name netcorp.local
+ lease 7
+!
+! Bonus E - DHCPv6 stateless sur la DMZ
+ipv6 unicast-routing
+ipv6 dhcp pool DMZ-STATELESS
+ dns-server 2001:db8:acad:30::10
+ domain-name netcorp.local
+interface GigabitEthernet0/0/2
+ ipv6 address 2001:db8:acad:172::1/64
+ ipv6 nd other-config-flag
+ ipv6 dhcp server DMZ-STATELESS
+end
+write memory
