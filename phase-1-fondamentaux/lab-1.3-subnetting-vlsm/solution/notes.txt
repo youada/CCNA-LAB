@@ -1,0 +1,2 @@
+Tâche 5 : 192.168.50.191 est l'adresse de broadcast du /26 (192.168.50.128/26).
+Packet Tracer refuse ou signale une adresse invalide : une adresse de broadcast ne peut pas être attribuée à un hôte.

@@ -1,0 +1,10 @@
+PC1 : IP 192.168.1.10  Masque 255.255.255.0  Passerelle 192.168.1.1
+PC2 : IP 192.168.1.11  Masque 255.255.255.0  Passerelle 192.168.1.1
+PC3 : IP 192.168.2.10  Masque 255.255.255.0  Passerelle 192.168.2.1
+PC4 : IP 192.168.2.11  Masque 255.255.255.0  Passerelle 192.168.2.1
+
+Tâche 1 : les liens routeur sont rouges car les interfaces d'un routeur sont "shutdown" par défaut
+          (contrairement aux ports d'un switch).
+Tâche 6 : le lien monte quand même grâce à l'Auto-MDIX des équipements récents.
+Tâche 7 : PC3 reçoit la requête ICMP mais ne sait pas renvoyer la réponse hors de son sous-réseau
+          sans passerelle -> échec. Une communication nécessite un chemin ALLER et RETOUR.

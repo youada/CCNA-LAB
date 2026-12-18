@@ -1,0 +1,16 @@
+enable
+configure terminal
+hostname R1
+!
+interface GigabitEthernet0/0/0
+ description LAN-A vers SW1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ description LAN-B vers SW2
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+!
+end
+copy running-config startup-config
