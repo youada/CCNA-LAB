@@ -27,7 +27,7 @@ Le dépôt inclut un **simulateur hors ligne** : construisez une topologie, conf
 **Pour l'essayer :** téléchargez le dépôt (*Code → Download ZIP*), décompressez-le, puis ouvrez `simulateur/index.html`. STP, EtherChannel, HSRP et IPv6, entre autres, ne sont pas simulés : voir la [documentation du simulateur](simulateur/README.md).
 
 ## 📖 Consulter les labs sans rien installer
-- 🌍 **En ligne** : [youada.github.io/ccna-lab](https://youada.github.io/ccna-lab/) (GitHub Pages)
+- 🌍 **En ligne** : [youada.github.io/CCNA-LAB](https://youada.github.io/CCNA-LAB/) (GitHub Pages)
 - 💻 **Hors ligne** : ouvrez **`site/index.html`** (double-clic)
 
 Tous les labs avec leur **schéma de topologie**, l'énoncé, les vérifications et les solutions, navigables lab par lab.
