@@ -1,0 +1,20 @@
+configure terminal
+ip access-list extended USERS-IN
+ remark P2 - politique du VLAN 10
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq domain
+ 30 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.40 eq ftp
+ 40 permit icmp 10.10.10.0 0.0.0.255 any
+ 50 deny ip 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.255
+ 60 deny ip 10.10.10.0 0.0.0.255 10.10.30.0 0.0.0.255
+ 70 permit ip 10.10.10.0 0.0.0.255 any
+interface Vlan10
+ ip access-group USERS-IN in
+end
+write memory
+!
+! Tâche 5 - édition
+! configure terminal
+! ip access-list extended USERS-IN
+!  35 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.20 eq www
+!  no 35

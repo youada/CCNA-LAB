@@ -1,0 +1,7 @@
+configure terminal
+interface GigabitEthernet0/0/2
+ description TO-BR-R
+ ip address 203.0.113.5 255.255.255.252
+ no shutdown
+end
+write memory

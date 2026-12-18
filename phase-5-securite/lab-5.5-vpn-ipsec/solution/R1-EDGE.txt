@@ -1,0 +1,38 @@
+configure terminal
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto isakmp key VpnKey2026! address 203.0.113.6
+crypto ipsec transform-set TS-AES esp-aes 256 esp-sha-hmac
+access-list 110 permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 203.0.113.6
+ set transform-set TS-AES
+ match address 110
+interface GigabitEthernet0/0/1
+ crypto map VPN-MAP
+!
+! ===== Exemption de NAT : ACL étendues =====
+no ip nat inside source list NAT-PAT interface GigabitEthernet0/0/1 overload
+no ip nat inside source list NAT-STAFF pool POOL-STAFF
+ip access-list extended NAT-PAT-EXT
+ deny ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.10.0 0.0.0.255 any
+ permit ip 10.10.30.0 0.0.0.255 any
+ permit ip 10.10.99.0 0.0.0.255 any
+ip access-list extended NAT-STAFF-EXT
+ deny ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+ permit ip 10.10.20.0 0.0.0.255 any
+ip nat inside source list NAT-STAFF-EXT pool POOL-STAFF
+ip nat inside source list NAT-PAT-EXT interface GigabitEthernet0/0/1 overload
+!
+! ===== ACL périmètre =====
+ip access-list extended OUTSIDE-IN
+ 70 permit udp host 203.0.113.6 host 203.0.113.2 eq isakmp
+ 75 permit esp host 203.0.113.6 host 203.0.113.2
+ 80 permit ip 10.20.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+end
+write memory

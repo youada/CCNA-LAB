@@ -1,0 +1,56 @@
+configure terminal
+! ===== DHCP snooping =====
+ip dhcp snooping
+ip dhcp snooping vlan 10,20
+no ip dhcp snooping information option
+interface GigabitEthernet0/1
+ description UPLINK TO-DSW1 (trusted)
+ ip dhcp snooping trust
+ ip arp inspection trust
+!
+! ===== DAI =====
+ip arp inspection vlan 10,20
+ip arp inspection validate src-mac dst-mac ip
+!
+! ===== Ports d'accès utilisateurs =====
+interface range FastEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ description PC-PIRATE
+ switchport mode access
+ switchport access vlan 10
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ ip dhcp snooping limit rate 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/11
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/4
+ description ROGUE-DHCP - neutralise
+ shutdown
+!
+errdisable recovery cause psecure-violation
+errdisable recovery cause bpduguard
+errdisable recovery interval 30
+end
+write memory
