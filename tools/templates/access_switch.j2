@@ -1,0 +1,57 @@
+! ===== {{ sw.hostname }} — généré automatiquement, ne pas éditer à la main =====
+enable
+configure terminal
+hostname {{ sw.hostname }}
+no ip domain-lookup
+ip domain-name {{ d.domain }}
+service password-encryption
+service timestamps log datetime msec
+!
+{% for id, name in d.vlans.items() -%}
+vlan {{ id }}
+ name {{ name }}
+{% endfor -%}
+!
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+spanning-tree portfast bpduguard default
+ip dhcp snooping
+ip dhcp snooping vlan {{ d.vlans.keys() | reject('in', [d.mgmt_vlan, d.blackhole_vlan, d.native_vlan]) | join(',') }}
+no ip dhcp snooping information option
+!
+{% for up in sw.uplinks -%}
+interface {{ up }}
+ description UPLINK
+ switchport mode trunk
+ switchport trunk native vlan {{ d.native_vlan }}
+ switchport nonegotiate
+ ip dhcp snooping trust
+{% endfor -%}
+!
+{% for p in sw.access_ports -%}
+interface range {{ p.range }}
+ switchport mode access
+ switchport access vlan {{ p.vlan }}
+{% if p.voice is defined %} switchport voice vlan {{ p.voice }}
+{% endif %} switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum {{ 3 if p.voice is defined else 2 }}
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 10
+ no shutdown
+{% endfor -%}
+!
+interface range {{ sw.unused }}
+ switchport mode access
+ switchport access vlan {{ d.blackhole_vlan }}
+ shutdown
+!
+interface Vlan{{ d.mgmt_vlan }}
+ ip address {{ sw.mgmt_ip }} 255.255.255.0
+ no shutdown
+ip default-gateway {{ d.mgmt_gateway }}
+ntp server {{ d.ntp_server }}
+logging host {{ d.syslog_server }}
+end
+write memory
