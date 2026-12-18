@@ -1,0 +1,36 @@
+! === TFTP ===
+R1-EDGE# copy running-config tftp:
+Address or name of remote host []? 10.10.30.40
+Destination filename [R1-EDGE-confg]?
+
+! === FTP ===
+R1-EDGE(config)# ip ftp username cisco
+R1-EDGE(config)# ip ftp password cisco
+R1-EDGE# copy startup-config ftp:
+Address or name of remote host []? 10.10.30.40
+Destination filename [R1-EDGE-confg]? R1-EDGE-startup.txt
+
+! === Restauration ===
+R1-EDGE# copy tftp: running-config
+Address or name of remote host []? 10.10.30.40
+Source filename []? R1-EDGE-confg
+! (merge avec la running-config) -> puis copy running-config startup-config
+
+! === Sauvegarde IOS ===
+R1-EDGE# show flash:
+R1-EDGE# copy flash: tftp:
+Source filename []? isr4300-universalk9.03.16.05.S.155-2.S5-std.SPA.bin   (nom selon votre PT)
+Address or name of remote host []? 10.10.30.40
+
+! === Changer l'image de démarrage ===
+R1-EDGE(config)# boot system flash:<nouvelle-image.bin>
+R1-EDGE# copy running-config startup-config
+R1-EDGE# reload
+
+! === Récupération de mot de passe (procédure à connaître) ===
+! 1. Reload + Ctrl+Break dans les 60 s -> rommon
+! 2. rommon 1 > confreg 0x2142      (ignore la startup-config)
+! 3. rommon 2 > reset
+! 4. Router> enable ; copy startup-config running-config
+! 5. changer le mot de passe : enable secret NOUVEAU
+! 6. config-register 0x2102 ; copy running-config startup-config ; reload

@@ -1,0 +1,14 @@
+SRV-LOG (10.10.30.20)
+  Services > NTP    : On (Authentication optionnelle désactivée)
+  Services > SYSLOG : On
+
+SRV-DNS (10.10.30.10) - Services > DNS : On
+  ftp.netcorp.local       A      10.10.30.40
+  log.netcorp.local       A      10.10.30.20
+  intranet.netcorp.local  CNAME  ftp.netcorp.local
+  www.internet.com        A      8.8.8.8
+
+SRV-EXT (8.8.8.8) - Services > DNS : On
+  www.netcorp.com         A      198.51.100.10
+  www.internet.com        A      8.8.8.8
+  Services > HTTP : On

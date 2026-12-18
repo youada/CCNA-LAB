@@ -1,0 +1,17 @@
+! ===== À appliquer sur R1-EDGE, DSW1 et ASW1 =====
+configure terminal
+clock timezone CET 1
+ntp server 10.10.30.20
+service timestamps log datetime msec
+service timestamps debug datetime msec
+logging host 10.10.30.20
+logging trap debugging
+logging buffered 16384 informational
+ip domain-lookup
+ip domain-name netcorp.local
+ip name-server 10.10.30.10
+end
+write memory
+!
+! Bonus R1-EDGE : serveur NTP de secours pour la DMZ
+! ntp master 3

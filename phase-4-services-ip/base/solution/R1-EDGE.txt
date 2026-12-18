@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname R1-EDGE
+no ip domain-lookup
+enable secret class
+service password-encryption
+interface GigabitEthernet0/0/0
+ description INSIDE TO-DSW1-G1/0/24
+ ip address 10.255.255.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0/1
+ description OUTSIDE TO-ISP
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0/2
+ description DMZ
+ ip address 172.16.0.1 255.255.255.0
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 10.10.0.0 255.255.0.0 10.255.255.2
+end
+write memory

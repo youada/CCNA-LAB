@@ -1,0 +1,18 @@
+configure terminal
+ip domain-name netcorp.local
+username admin privilege 15 secret Cisco123!
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+access-list 10 permit 10.10.99.0 0.0.0.255
+line vty 0 15
+ transport input ssh
+ login local
+ access-class 10 in
+ exec-timeout 10 0
+end
+write memory
+!
+! NB : DSW1 n'a pas d'IP dans 10.10.99.0/24 côté source vers lui-même ;
+! PC-ADMIN (10.10.99.10) se connecte à 10.10.99.1 (DSW1), 10.10.99.251 (ASW1), 10.255.255.1 (R1-EDGE).

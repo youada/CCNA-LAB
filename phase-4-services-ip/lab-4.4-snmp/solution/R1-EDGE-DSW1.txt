@@ -1,0 +1,16 @@
+configure terminal
+ip access-list standard SNMP-MGMT
+ permit 10.10.99.0 0.0.0.255
+snmp-server community NetCorpRO RO SNMP-MGMT
+snmp-server community NetCorpRW RW SNMP-MGMT
+snmp-server location Datacenter-HQ
+snmp-server contact noc@netcorp.local
+snmp-server host 10.10.99.10 version 2c NetCorpRO
+snmp-server enable traps
+end
+write memory
+!
+! ===== SNMPv3 (référence, non supporté intégralement par PT) =====
+! snmp-server group NMS-GROUP v3 priv
+! snmp-server user nmsadmin NMS-GROUP v3 auth sha AuthPass123 priv aes 128 PrivPass123
+! snmp-server host 10.10.99.10 version 3 priv nmsadmin

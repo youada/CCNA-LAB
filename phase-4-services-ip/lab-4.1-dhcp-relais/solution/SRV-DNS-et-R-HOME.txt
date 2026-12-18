@@ -1,0 +1,19 @@
+=== SRV-DNS : Services > DHCP ===
+Pool Name       : STAFF
+Default Gateway : 10.10.20.1
+DNS Server      : 10.10.30.10
+Start IP        : 10.10.20.50
+Subnet Mask     : 255.255.255.0
+Maximum Users   : 100
+-> Add, Service = On
+(Remarque : désactivez ou supprimez le "serverPool" par défaut pour éviter qu'il ne réponde aux requêtes du VLAN 30.)
+
+=== R-HOME (bonus) ===
+configure terminal
+hostname R-HOME
+interface GigabitEthernet0/0/0
+ ip address dhcp
+ no shutdown
+end
+show ip interface brief
+show ip route   ! S* 0.0.0.0/0 [254/0] via 10.10.10.1 (route par défaut DHCP, AD 254)
