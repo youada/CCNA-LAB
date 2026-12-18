@@ -1,0 +1,15 @@
+---
+- name: Sauvegarde des configurations NetCorp
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Récupérer la running-config
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: running
+
+    - name: Écrire dans backups/<hostname>.cfg
+      ansible.builtin.copy:
+        content: "{{ running.stdout[0] }}"
+        dest: "backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost
