@@ -11,7 +11,7 @@
 ## Sur le CV (section Projets)
 > **Home Lab CCNA — Réseau d'entreprise multi-sites (Cisco Packet Tracer)** · 2026
 > - Conception et déploiement de 35+ labs couvrant l'intégralité du blueprint CCNA 200-301.
-> - Projet final : réseau d'entreprise 2 sites + DMZ (40+ équipements) : VLAN, Rapid-PVST+, EtherChannel LACP, OSPFv2, HSRP, DHCP, NAT/PAT, ACL, DHCP snooping/DAI, AAA RADIUS, VPN IPsec, WLAN WPA2-Enterprise, IPv6 dual-stack.
+> - Projet final : réseau d'entreprise 2 sites + DMZ (27 équipements) : VLAN, Rapid-PVST+, EtherChannel LACP, OSPFv2, HSRP, DHCP, NAT/PAT, ACL, DHCP snooping/DAI, AAA RADIUS, VPN IPsec, WLAN WPA2-Enterprise, IPv6 dual-stack.
 > - Automatisation via l'API REST d'un contrôleur SDN et scripts Python ; playbooks Ansible d'exemple.
 > - Documentation complète (plan d'adressage, configs, rapport de tests) publiée sur GitHub : github.com/<votre-pseudo>/ccna-homelab-packet-tracer
 
