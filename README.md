@@ -10,14 +10,27 @@
 
 ---
 
-## 🖥️ Consulter le lab sans rien installer
+## 🖥️ Simulateur réseau dans le navigateur
+
+Le dépôt inclut un **simulateur hors ligne** : construisez une topologie, configurez les équipements dans une console inspirée de Cisco IOS, sans rien installer.
+
+![Lab OSPF dans le simulateur : topologie, étapes validées et console du routeur R1](simulateur/images/ospf.png)
+
+- **15 labs guidés**, dont les étapes se valident automatiquement (VLAN, OSPF, DHCP, NAT, ACL, port-security…)
+- **9 pannes** à diagnostiquer, tirées au hasard
+- **Bac à sable** pour créer ses propres réseaux
+
+| Routage inter-VLAN | Panne mystère | Choix des labs |
+|---|---|---|
+| ![Ping et tracert réussis entre deux VLAN](simulateur/images/inter-vlan.png) | ![Ticket de panne et ping vers Internet en échec](simulateur/images/panne-mystere.png) | ![Liste des labs guidés](simulateur/images/liste-labs.png) |
+
+**Pour l'essayer :** téléchargez le dépôt (*Code → Download ZIP*), décompressez-le, puis ouvrez `simulateur/index.html`. STP, EtherChannel, HSRP et IPv6, entre autres, ne sont pas simulés : voir la [documentation du simulateur](simulateur/README.md).
+
+## 📖 Consulter les labs sans rien installer
 - 🌍 **En ligne** : [youada.github.io/ccna-lab](https://youada.github.io/ccna-lab/) (GitHub Pages)
 - 💻 **Hors ligne** : ouvrez **`site/index.html`** (double-clic)
 
 Tous les labs avec leur **schéma de topologie**, l'énoncé, les vérifications et les solutions, navigables lab par lab.
-
-### 🎮 Simulateur IOS dans le navigateur
-Pas de Packet Tracer sous la main ? Le [simulateur](simulateur/) (en ligne : [youada.github.io/ccna-lab/simulateur](https://youada.github.io/ccna-lab/simulateur/)) permet de pratiquer **15 labs guidés**, un **dépannage aléatoire** et un bac à sable : console IOS avec complétion, VLAN, trunks, OSPF, DHCP, NAT, ACL, port-security… Les étapes se valident automatiquement.
 
 ![Topologie du projet final NetCorp](capstone-entreprise/images/topologie.png)
 
