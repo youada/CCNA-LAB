@@ -1,0 +1,56 @@
+enable
+configure terminal
+hostname DSW1
+ip routing
+vlan 40
+ name WIFI-STAFF
+vlan 41
+ name WIFI-GUEST
+vlan 99
+ name MGMT
+!
+ip dhcp excluded-address 192.168.99.1 192.168.99.20
+ip dhcp excluded-address 192.168.40.1 192.168.40.20
+ip dhcp excluded-address 192.168.41.1 192.168.41.20
+ip dhcp pool MGMT-AP
+ network 192.168.99.0 255.255.255.0
+ default-router 192.168.99.1
+ ! Option 43 (WLC hors sous-réseau, hex TLV f1 04 c0a8630a = 192.168.99.10) :
+ ! option 43 hex f104c0a8630a
+ip dhcp pool WIFI-STAFF
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 8.8.8.8
+ip dhcp pool WIFI-GUEST
+ network 192.168.41.0 255.255.255.0
+ default-router 192.168.41.1
+ dns-server 8.8.8.8
+!
+interface GigabitEthernet1/0/1
+ description TRUNK TO-WLC1 (mgmt untagged = natif 99)
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 40,41,99
+interface range GigabitEthernet1/0/2 - 3
+ description LAP (PoE)
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+interface GigabitEthernet1/0/10
+ description PC-ADMIN
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+!
+interface Vlan99
+ ip address 192.168.99.1 255.255.255.0
+ no shutdown
+interface Vlan40
+ ip address 192.168.40.1 255.255.255.0
+ no shutdown
+interface Vlan41
+ ip address 192.168.41.1 255.255.255.0
+ no shutdown
+end
+write memory

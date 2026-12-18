@@ -1,0 +1,18 @@
+enable
+configure terminal
+hostname R1
+no interface GigabitEthernet0/0/1.10
+no interface GigabitEthernet0/0/1.20
+no interface GigabitEthernet0/0/1.30
+no interface GigabitEthernet0/0/1.99
+no interface GigabitEthernet0/0/1.999
+interface GigabitEthernet0/0/0
+ description TO-DSW1-G1/0/24
+ ip address 10.255.255.1 255.255.255.252
+ no shutdown
+interface Loopback0
+ description SIMULE-INTERNET
+ ip address 1.1.1.1 255.255.255.255
+ip route 192.168.0.0 255.255.0.0 10.255.255.2
+end
+write memory

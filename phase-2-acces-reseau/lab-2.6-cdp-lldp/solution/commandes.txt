@@ -1,0 +1,24 @@
+! === Sur chaque switch / routeur ===
+configure terminal
+cdp run
+cdp timer 30
+cdp holdtime 90
+lldp run
+!
+! Ports d'accès utilisateurs (ex. ASW1)
+interface range FastEthernet0/10 - 11
+ no cdp enable
+ no lldp transmit
+ no lldp receive
+!
+! R1 - interface vers Internet
+interface GigabitEthernet0/0/1
+ no cdp enable
+ no lldp transmit
+ no lldp receive
+end
+!
+! Vérification
+show cdp neighbors detail
+show lldp neighbors detail
+show cdp interface
