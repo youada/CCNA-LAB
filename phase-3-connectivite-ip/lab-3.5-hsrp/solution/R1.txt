@@ -1,0 +1,27 @@
+enable
+configure terminal
+hostname R1
+interface Loopback0
+ description INTERNET-SIMULE
+ ip address 8.8.8.8 255.255.255.255
+interface GigabitEthernet0/0/0
+ description TO-DSW1-G1/0/24
+ ip address 10.255.255.1 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TO-DSW2-G1/0/24
+ ip address 10.255.255.5 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+!
+! "Internet" = Lo0. Route par défaut vers Null0 pour pouvoir l'originer dans OSPF.
+ip route 0.0.0.0 0.0.0.0 Null0
+router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 10000
+ network 10.255.255.0 0.0.0.7 area 0
+ network 8.8.8.8 0.0.0.0 area 0
+ default-information originate
+end
+write memory

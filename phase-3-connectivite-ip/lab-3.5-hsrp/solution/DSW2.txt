@@ -1,0 +1,70 @@
+enable
+configure terminal
+hostname DSW2
+ip routing
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+spanning-tree vlan 20 root primary
+spanning-tree vlan 10,99 root secondary
+!
+interface range GigabitEthernet1/0/22 - 23
+ description PO1 MEMBRES TO-DSW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+interface Port-channel1
+ description PO1 TO-DSW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+interface GigabitEthernet1/0/1
+ description TRUNK TO-ASW1-G0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/24
+ description ROUTED TO-R1-G0/0/1
+ no switchport
+ ip address 10.255.255.6 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+interface Vlan10
+ ip address 10.10.10.3 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 preempt
+ no shutdown
+interface Vlan20
+ ip address 10.10.20.3 255.255.255.0
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 priority 150
+ standby 20 preempt
+ standby 20 track GigabitEthernet1/0/24 60
+ no shutdown
+interface Vlan99
+ ip address 10.10.99.3 255.255.255.0
+ standby version 2
+ standby 99 ip 10.10.99.1
+ standby 99 preempt
+ no shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 10000
+ passive-interface default
+ no passive-interface GigabitEthernet1/0/24
+ network 10.255.255.4 0.0.0.3 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+end
+write memory

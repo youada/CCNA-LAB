@@ -1,0 +1,42 @@
+enable
+configure terminal
+hostname BR2-R
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #BR2-R - Acces reserve#
+ipv6 unicast-routing
+interface GigabitEthernet0/0/0
+ description TO-HQ-CORE
+ ip address 10.255.255.6 255.255.255.252
+ ip ospf network point-to-point
+ ipv6 address 2001:db8:acad:ff02::2/64
+ no shutdown
+interface Serial0/1/0
+ description BACKUP TO-BR1-R (DTE)
+ ip address 10.255.255.10 255.255.255.252
+ ipv6 address 2001:db8:acad:ff03::2/64
+ no shutdown
+interface GigabitEthernet0/0/1
+ description TRUNK TO-SW-BR2
+ no shutdown
+interface GigabitEthernet0/0/1.10
+ encapsulation dot1Q 10
+ ip address 10.30.10.1 255.255.255.0
+ ipv6 address 2001:db8:acad:210::1/64
+ ipv6 address fe80::1 link-local
+interface GigabitEthernet0/0/1.999
+ encapsulation dot1Q 999 native
+!
+router ospf 1
+ router-id 4.4.4.4
+ auto-cost reference-bandwidth 10000
+ passive-interface GigabitEthernet0/0/1.10
+ network 10.255.255.4 0.0.0.3 area 0
+ network 10.255.255.8 0.0.0.3 area 0
+ network 10.30.10.0 0.0.0.255 area 0
+!
+ipv6 route ::/0 2001:db8:acad:ff02::1
+ipv6 route ::/0 2001:db8:acad:ff03::1 5
+end
+write memory

@@ -1,0 +1,18 @@
+=== ASW-HQ (2960) ===
+vlan 10 / name USERS ; vlan 20 / name COMPTA ; vlan 666 / name BLACKHOLE ; vlan 999 / name NATIVE
+interface GigabitEthernet0/1  -> switchport mode trunk ; native vlan 999 ; nonegotiate
+interface FastEthernet0/1     -> access vlan 10 (PC-HQ1) ; spanning-tree portfast
+interface FastEthernet0/2     -> access vlan 20 (PC-HQ2) ; spanning-tree portfast
+ports restants -> vlan 666 + shutdown
+
+=== SW-BR1 / SW-BR2 (2960) ===
+vlan 10 ; vlan 999 ; Gi0/1 trunk native 999 vers le routeur ; Fa0/1 access vlan 10
+
+=== PC ===
+PC-HQ1 : 10.10.10.10/24 GW 10.10.10.1 | 2001:db8:acad:10::10/64 GW fe80::1
+PC-HQ2 : 10.10.20.10/24 GW 10.10.20.1 | 2001:db8:acad:20::10/64 GW fe80::1
+PC-BR1 : 10.20.10.10/24 GW 10.20.10.1 | 2001:db8:acad:110::10/64 GW fe80::1
+PC-BR2 : 10.30.10.10/24 GW 10.30.10.1 | 2001:db8:acad:210::10/64 GW fe80::1
+
+=== Coûts OSPF (ref 10000) ===
+Gigabit = 10 ; Série 1.544 Mb/s = 6476 -> le lien série n'est jamais préféré tant que les liens Gigabit sont up.

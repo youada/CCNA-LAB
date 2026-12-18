@@ -1,0 +1,21 @@
+configure terminal
+no ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0 10.255.255.5
+no ip route 0.0.0.0 0.0.0.0 10.255.255.9 5
+no ip route 10.2.0.0 255.255.255.0 10.255.255.9
+no ip route 10.2.0.100 255.255.255.255 10.255.255.5
+!
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 10000
+ passive-interface GigabitEthernet0/0/2
+!
+interface GigabitEthernet0/0/0
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+interface GigabitEthernet0/0/1
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+interface GigabitEthernet0/0/2
+ ip ospf 1 area 0
+end
+write memory

@@ -1,0 +1,74 @@
+enable
+configure terminal
+hostname HQ-CORE
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #HQ-CORE - Acces reserve#
+ip routing
+ipv6 unicast-routing
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 666
+ name BLACKHOLE
+vlan 999
+ name NATIVE
+!
+interface GigabitEthernet1/0/10
+ description TRUNK TO-ASW-HQ
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,999
+ switchport nonegotiate
+interface GigabitEthernet1/0/1
+ description TO-BR1-R
+ no switchport
+ ip address 10.255.255.1 255.255.255.252
+ ip ospf network point-to-point
+ ipv6 address 2001:db8:acad:ff01::1/64
+interface GigabitEthernet1/0/2
+ description TO-BR2-R
+ no switchport
+ ip address 10.255.255.5 255.255.255.252
+ ip ospf network point-to-point
+ ipv6 address 2001:db8:acad:ff02::1/64
+interface GigabitEthernet1/0/24
+ description TO-HQ-R
+ no switchport
+ ip address 10.255.255.13 255.255.255.252
+ ip ospf network point-to-point
+ ipv6 address 2001:db8:acad:ff04::1/64
+interface range GigabitEthernet1/0/3 - 9 , GigabitEthernet1/0/11 - 23
+ switchport mode access
+ switchport access vlan 666
+ shutdown
+!
+interface Vlan10
+ ip address 10.10.10.1 255.255.255.0
+ ipv6 address 2001:db8:acad:10::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+interface Vlan20
+ ip address 10.10.20.1 255.255.255.0
+ ipv6 address 2001:db8:acad:20::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+!
+router ospf 1
+ router-id 2.2.2.2
+ auto-cost reference-bandwidth 10000
+ passive-interface Vlan10
+ passive-interface Vlan20
+ network 10.255.255.0 0.0.0.15 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+!
+ipv6 route ::/0 2001:db8:acad:ff04::2
+ipv6 route 2001:db8:acad:110::/64 2001:db8:acad:ff01::2
+ipv6 route 2001:db8:acad:110::/64 2001:db8:acad:ff02::2 5
+ipv6 route 2001:db8:acad:210::/64 2001:db8:acad:ff02::2
+ipv6 route 2001:db8:acad:210::/64 2001:db8:acad:ff01::2 5
+end
+write memory

@@ -1,0 +1,20 @@
+enable
+configure terminal
+hostname R3
+interface Loopback0
+ ip address 10.10.3.1 255.255.255.0
+ ip ospf network point-to-point
+interface GigabitEthernet0/0/0
+ description SEGMENT-BROADCAST
+ ip address 10.0.123.3 255.255.255.0
+ ip ospf priority 1
+ no shutdown
+router ospf 1
+ router-id 3.3.3.3
+ network 10.0.123.0 0.0.0.255 area 0
+ network 10.10.3.0 0.0.0.255 area 0
+ passive-interface Loopback0
+end
+clear ip ospf process
+yes
+write memory

@@ -1,0 +1,30 @@
+enable
+configure terminal
+hostname ASW1
+vlan 10
+ name USERS
+vlan 20
+ name COMPTA
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+interface range GigabitEthernet0/1 - 2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+interface Vlan99
+ ip address 10.10.99.251 255.255.255.0
+ no shutdown
+ip default-gateway 10.10.99.1
+end
+write memory

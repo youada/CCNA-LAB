@@ -1,0 +1,18 @@
+configure terminal
+ipv6 unicast-routing
+interface GigabitEthernet0/0/0
+ ipv6 address 2001:db8:acad:13::3/64
+ ipv6 address fe80::3 link-local
+interface GigabitEthernet0/0/1
+ ipv6 address 2001:db8:acad:23::3/64
+ ipv6 address fe80::3 link-local
+interface GigabitEthernet0/0/2
+ ipv6 address 2001:db8:acad:3::1/64
+ ipv6 address fe80::3 link-local
+!
+ipv6 route ::/0 2001:db8:acad:13::1
+ipv6 route ::/0 2001:db8:acad:23::2 5
+ipv6 route 2001:db8:acad:2::/64 GigabitEthernet0/0/1 fe80::2
+ipv6 route 2001:db8:acad:2::100/128 2001:db8:acad:13::1
+end
+write memory

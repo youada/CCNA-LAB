@@ -1,0 +1,23 @@
+! Base : interfaces du lab 3.1 sans les routes statiques internes
+configure terminal
+no ip route 10.2.0.0 255.255.255.0 10.255.255.2
+no ip route 10.2.0.0 255.255.255.0 10.255.255.6 5
+no ip route 10.3.0.0 255.255.255.0 10.255.255.6
+no ip route 10.3.0.0 255.255.255.0 10.255.255.2 5
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+interface Loopback1
+ ip ospf network point-to-point
+interface GigabitEthernet0/0/0
+ ip ospf network point-to-point
+interface GigabitEthernet0/0/1
+ ip ospf network point-to-point
+!
+router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 10000
+ network 10.0.0.0 0.255.255.255 area 0
+ passive-interface Loopback1
+ default-information originate
+end
+write memory
