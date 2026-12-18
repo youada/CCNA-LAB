@@ -1,0 +1,178 @@
+! Appliquer d'abord 00-baseline-commune.txt (hostname HQ-DSW2)
+enable
+configure terminal
+hostname HQ-DSW2
+ip routing
+ipv6 unicast-routing
+!
+! ===== VLAN =====
+vlan 10
+ name USERS
+vlan 20
+ name VOICE
+vlan 30
+ name SERVERS
+vlan 40
+ name WIFI-STAFF
+vlan 41
+ name WIFI-GUEST
+vlan 99
+ name MGMT
+vlan 666
+ name BLACKHOLE
+vlan 900
+ name TRANSIT
+vlan 999
+ name NATIVE
+!
+! ===== STP (aligné sur HSRP) =====
+spanning-tree mode rapid-pvst
+spanning-tree vlan 20,40,41 root primary
+spanning-tree vlan 10,30,99 root secondary
+!
+! ===== Po1 LACP vers HQ-DSW1 =====
+interface range GigabitEthernet1/0/22 - 23
+ description PO1 MEMBRES TO-HQ-DSW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+interface Port-channel1
+ description PO1 TO-HQ-DSW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,41,99,900,999
+ switchport nonegotiate
+!
+! ===== Trunks vers les switches d'accès (Root Guard) =====
+interface range GigabitEthernet1/0/1 - 2
+ description TRUNK TO-HQ-ASW1/ASW2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,99,999
+ switchport nonegotiate
+ spanning-tree guard root
+!
+! ===== Ports locaux HQ-DSW2 =====
+interface range GigabitEthernet1/0/5 - 6
+ description SRV-AAA / SRV-FTP
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+interface GigabitEthernet1/0/10
+ description TRUNK TO-WLC1 (mgmt untagged = natif 99)
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 40,41,99
+ switchport nonegotiate
+interface GigabitEthernet1/0/11
+ description LAP2 (PoE)
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+interface GigabitEthernet1/0/12
+ description NET-CTRL
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+interface range GigabitEthernet1/0/3 - 4 , GigabitEthernet1/0/7 - 9 , GigabitEthernet1/0/13 - 21 , GigabitEthernet1/0/24
+ switchport mode access
+ switchport access vlan 666
+ shutdown
+!
+! ===== SVI + HSRPv2 =====
+interface Vlan10
+ ip address 10.10.10.3 255.255.255.0
+ ipv6 address 2001:db8:acad:10::3/64
+ ipv6 address fe80::d2 link-local
+ ip helper-address 10.255.255.1
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 preempt
+ ip access-group USERS-IN in
+ no shutdown
+interface Vlan20
+ ip address 10.10.20.3 255.255.255.0
+ ip helper-address 10.255.255.1
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 priority 150
+ standby 20 preempt
+ no shutdown
+interface Vlan30
+ ip address 10.10.30.3 255.255.255.0
+ ipv6 address 2001:db8:acad:30::3/64
+ ipv6 address fe80::d2 link-local
+ standby version 2
+ standby 30 ip 10.10.30.1
+ standby 30 preempt
+ no shutdown
+interface Vlan40
+ ip address 10.10.40.3 255.255.255.0
+ ip helper-address 10.255.255.1
+ standby version 2
+ standby 40 ip 10.10.40.1
+ standby 40 priority 150
+ standby 40 preempt
+ no shutdown
+interface Vlan41
+ ip address 10.10.41.3 255.255.255.0
+ ip helper-address 10.255.255.1
+ standby version 2
+ standby 41 ip 10.10.41.1
+ standby 41 priority 150
+ standby 41 preempt
+ ip access-group GUEST-IN in
+ no shutdown
+interface Vlan99
+ ip address 10.10.99.3 255.255.255.0
+ ip helper-address 10.255.255.1
+ standby version 2
+ standby 99 ip 10.10.99.1
+ standby 99 preempt
+ no shutdown
+interface Vlan900
+ description TRANSIT OSPF
+ ip address 10.255.255.3 255.255.255.248
+ ipv6 address 2001:db8:acad:900::3/64
+ ip ospf priority 50
+ no shutdown
+!
+! ===== OSPF =====
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 10000
+ passive-interface default
+ no passive-interface Vlan900
+ network 10.255.255.0 0.0.0.7 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+!
+ipv6 route ::/0 2001:db8:acad:900::1
+!
+! ===== ACL =====
+ip access-list extended USERS-IN
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq domain
+ 30 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.40 eq ftp
+ 40 permit icmp 10.10.10.0 0.0.0.255 any
+ 50 deny ip 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.255
+ 60 deny ip 10.10.10.0 0.0.0.255 10.10.30.0 0.0.0.255
+ 70 permit ip 10.10.10.0 0.0.0.255 any
+ip access-list extended GUEST-IN
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.41.0 0.0.0.255 host 8.8.8.8 eq domain
+ 30 deny ip 10.10.41.0 0.0.0.255 10.0.0.0 0.255.255.255
+ 40 deny ip 10.10.41.0 0.0.0.255 172.16.0.0 0.15.255.255
+ 50 deny ip 10.10.41.0 0.0.0.255 192.168.0.0 0.0.255.255
+ 60 permit ip 10.10.41.0 0.0.0.255 any
+!
+! ===== AAA RADIUS =====
+aaa new-model
+radius-server host 10.10.30.30 key RadiusKey123
+aaa authentication login default group radius local
+line vty 0 15
+ login authentication default
+end
+write memory
