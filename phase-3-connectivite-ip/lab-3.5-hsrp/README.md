@@ -1,5 +1,9 @@
 # Lab 3.5 — HSRP : redondance de la passerelle par défaut
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡→🟠 · **Durée** 2 h · **Blueprint** 3.5 (+ 2.4, 2.5, 3.4 en révision)
 
 ## 🎯 Objectifs

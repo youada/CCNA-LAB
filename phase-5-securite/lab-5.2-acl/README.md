@@ -1,5 +1,9 @@
 # Lab 5.2 — ACL standard, étendues, nommées et IPv6
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 2 h · **Blueprint** 5.6
 
 Topologie : **Services** (Phase 4).

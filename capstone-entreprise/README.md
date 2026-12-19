@@ -1,5 +1,9 @@
 # 🏢 Capstone — Réseau d'entreprise "NetCorp" (HQ + Agence + DMZ)
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🔴 Expert · **Durée** 10 à 15 h · **Couvre** les 6 domaines du blueprint CCNA
 
 > C'est **la pièce maîtresse du portfolio**. Construisez-le entièrement, puis documentez-le (captures, rapport de tests). Objectif final : être capable de le reconstruire **en moins de 4 h** avant l'examen.

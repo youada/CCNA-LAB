@@ -1,5 +1,9 @@
 # Lab 6.2 — Contrôleur SDN de Packet Tracer (Network Controller)
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 2 h · **Blueprint** 6.2, 6.3, 6.5
 
 ## 🎯 Objectifs

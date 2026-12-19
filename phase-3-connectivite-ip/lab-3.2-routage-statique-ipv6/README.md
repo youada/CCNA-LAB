@@ -1,5 +1,9 @@
 # Lab 3.2 — Routage statique IPv6
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 1 h 30 · **Blueprint** 1.8, 3.3
 
 Topologie : **Triangle** — ajoutez la couche IPv6 (dual-stack) par-dessus le lab 3.1.

@@ -1,5 +1,10 @@
 # Lab 7.1 — Pannes couches 1 et 2
 
+![Topologie A](images/topologie-A.png)
+![Topologie B](images/topologie-B.png)
+
+> Schéma vectoriel : `images/topologie-A.svg` · Version web : ouvrez `site/index.html`.
+
 ---
 ## T01 — "Le PC3 n'a plus de réseau" (base : lab 2.4)
 **Symptôme** : PC3 (VLAN 10, ASW2 Fa0/1) ne ping plus PC1. PC4 sur le même switch fonctionne.

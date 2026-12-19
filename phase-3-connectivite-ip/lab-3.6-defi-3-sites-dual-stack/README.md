@@ -1,5 +1,9 @@
 # Lab 3.6 — 🏆 Défi : réseau 3 sites dual-stack
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 3 h · **Blueprint** révision complète du domaine 3.0 (+ 2.0)
 
 > Mode défi : seuls les **exigences** et le **plan d'adressage** sont donnés. À vous de concevoir la configuration. Chronométrez-vous (objectif < 2 h 30).

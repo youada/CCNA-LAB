@@ -1,5 +1,9 @@
 # Lab 5.4 — AAA avec RADIUS et TACACS+
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 1 h 30 · **Blueprint** 2.8, 5.8
 
 Topologie : **Services**. Serveur AAA = **SRV-NMS (10.10.30.30)**.

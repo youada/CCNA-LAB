@@ -1,5 +1,9 @@
 # Base Phase 4 — Construire la topologie "Services"
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 1. Placez et câblez les équipements selon le [schéma de la phase](../README.md).
 2. Appliquez les configurations de `solution/` (ou mieux : écrivez-les vous-même, c'est une révision des phases 2–3).
 3. Serveurs (*Desktop → IP Configuration*) en adressage statique ; **désactivez** tous les services inutiles (*Services*), ils seront activés dans chaque lab.

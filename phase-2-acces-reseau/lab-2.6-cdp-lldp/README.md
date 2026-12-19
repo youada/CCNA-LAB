@@ -1,5 +1,9 @@
 # Lab 2.6 — CDP & LLDP : documenter un réseau
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 1 h · **Blueprint** 2.3
 
 ## 🎯 Objectifs

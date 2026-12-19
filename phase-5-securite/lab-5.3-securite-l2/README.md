@@ -1,5 +1,9 @@
 # Lab 5.3 — Sécurité de couche 2 : port-security, DHCP snooping, DAI
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 2 h · **Blueprint** 5.7 (+ 2.5 BPDU Guard en révision)
 
 Topologie : **Services**, on travaille sur **ASW1**. Ajoutez :

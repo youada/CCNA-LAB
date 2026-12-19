@@ -1,5 +1,9 @@
 # Lab 3.3 — OSPFv2 single-area (point-à-point)
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 2 h · **Blueprint** 3.4
 
 Topologie : **Triangle**. Repartez de `triangle-base.pkt` (IPv4 seulement, **aucune route statique** sauf la défaut de R1 et la route de l'ISP).

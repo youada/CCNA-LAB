@@ -1,5 +1,9 @@
 # Lab 3.1 — Table de routage & routage statique IPv4
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 2 h · **Blueprint** 3.1, 3.2, 3.3
 
 Topologie : **Triangle** (voir [README de la phase](../README.md)). Partie IPv4 uniquement.

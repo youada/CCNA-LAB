@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA Home Lab — NetCorp</title>
+<meta name="claude:search" content="Site de cours CCNA 200-301 sur Cisco Packet Tracer : 35 labs progressifs, chacun avec son schéma de topologie (équipements, interfaces, adresses IP), son énoncé, ses vérifications et ses configurations solution. Navigation lab par lab avec un menu latéral, schémas agrandissables, suivi de progression et projet final d'entreprise multi-sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e6e9f2);--mut:light-dark(#4b5568,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#252d48);--blue:#1240e0;--acc:#e07b00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1}
+a{color:light-dark(#1240e0,#8fa8ff)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",Consolas,monospace;font-size:.88em}
+header{background:var(--blue);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:700;margin-right:auto}
+.brand small{display:block;font:400 13px Inter,sans-serif;opacity:.85}
+header input{font:16px Inter,sans-serif;padding:8px 12px;border-radius:6px;border:0;width:min(260px,100%)}
+#pick{display:none;font:16px Inter,sans-serif;padding:8px;border-radius:6px;width:100%}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1500px;margin:0 auto}
+aside{border-right:1px solid var(--line);padding:16px 10px 40px;height:calc(100vh - 66px);overflow-y:auto;position:sticky;top:66px;background:var(--zone)}
+aside h4{font:600 13px Inter,sans-serif;color:var(--mut);margin:18px 8px 6px}
+aside a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3}
+aside a:hover{background:light-dark(#dfe6ff,#1f2846)}
+aside a.on{background:var(--blue);color:#fff}
+aside a .ok{margin-left:auto;color:#2e9e6b;font-weight:700}
+aside a.on .ok{color:#fff}
+main{padding:24px clamp(16px,4vw,48px) 80px}
+.crumb{color:var(--mut);font-size:14px}
+main h1{font-size:clamp(30px,4vw,46px);margin:6px 0 18px}
+.topo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 10px;cursor:zoom-in}
+.topo svg{width:100%;height:auto;display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+button,.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:light-dark(var(--blue),#8fa8ff);cursor:pointer}
+button.pri{background:var(--blue);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.doc h2{font-size:28px;margin:38px 0 12px;padding-top:14px;border-top:2px solid var(--blue)}
+.doc h3{font-size:20px;margin:26px 0 8px}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:14.5px;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--zone)}
+.doc pre{background:light-dark(#0b1433,#05070f);color:#e6ecff;padding:14px 16px;border-radius:8px;font-size:13.5px;line-height:1.5}
+.doc pre code{font-size:inherit}
+.doc p code,.doc td code,.doc li code{background:var(--zone);padding:1px 5px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;background:var(--zone)}
+summary{cursor:pointer;font-weight:600}
+.sol h2{font-size:28px;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--acc)}
+.sol details pre{background:#0b1433;color:#e6ecff;padding:14px;border-radius:8px;font-size:13.5px}
+.sol .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:50px;flex-wrap:wrap}
+.pn a{flex:1 1 240px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none}
+.pn a small{display:block;color:var(--mut)}
+.pn a.nx{text-align:right}
+#zoom{position:fixed;inset:0;background:rgba(5,8,20,.92);z-index:20;display:none;overflow:auto;padding:20px}
+#zoom div{background:#fff;border-radius:8px;width:max(1400px,100%);padding:10px}
+#zoom svg{width:100%;height:auto}
+#zoom button{position:fixed;top:14px;right:18px;background:#fff}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}#pick{display:block}header{position:static}}
+@media(prefers-reduced-motion:no-preference){aside a{transition:background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CCNA Home Lab — NetCorp<small>Cisco Packet Tracer · CCNA 200-301 · 35 labs + projet final</small></div>
+  <input id="q" type="search" placeholder="Chercher un lab (OSPF, NAT…)" aria-label="Chercher un lab">
+  <select id="pick" aria-label="Choisir une page"></select>
+</header>
+<div class="wrap">
+  <aside id="nav" aria-label="Sommaire"></aside>
+  <main id="main"><p>Chargement…</p></main>
+</div>
+<div id="zoom" role="dialog" aria-label="Schéma agrandi"><button id="zx" class="pri">Fermer ✕</button><div id="zc"></div></div>
+<script>
+{
+const D=/*__DATA__*/null;
+const P=D.pages, byId={}; P.forEach((p,i)=>{p.i=i;byId[p.id]=p});
+let done={}; try{done=JSON.parse(localStorage.getItem('ccna-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ccna-done',JSON.stringify(done))}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isLab=p=>/^lab-|capstone/.test(p.id);
+const nav=document.getElementById('nav'), pick=document.getElementById('pick'), main=document.getElementById('main'), q=document.getElementById('q');
+function drawNav(){
+  const f=q.value.trim().toLowerCase(); let g='', h='', o='';
+  P.forEach(p=>{
+    if(f && !(p.title+' '+p.group+' '+p.html).toLowerCase().includes(f)) return;
+    if(p.group!==g){g=p.group;h+=`<h4>${esc(g)}</h4>`;o+=`<optgroup label="${esc(g)}">`}
+    h+=`<a href="#${p.id}" data-id="${p.id}">${esc(p.title)}${done[p.id]?'<span class="ok">✓</span>':''}</a>`;
+    o+=`<option value="${p.id}">${esc(p.title)}</option>`;
+  });
+  nav.innerHTML=h||'<p style="padding:10px">Aucun résultat</p>'; pick.innerHTML=o; mark();
+}
+function mark(){const id=cur();nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));pick.value=id}
+const cur=()=>byId[location.hash.slice(1)]?location.hash.slice(1):'accueil';
+function show(){
+  const p=byId[cur()];
+  let svgs=p.svgs.slice(); if(p.id==='accueil') svgs=byId['capstone-entreprise']?byId['capstone-entreprise'].svgs:[];
+  let h=`<div class="crumb">${esc(p.group)}</div><h1>${esc(p.title)}</h1>`;
+  h+=svgs.map(k=>`<div class="topo" data-k="${k}" title="Cliquer pour agrandir">${D.svgs[k]}</div>`).join('');
+  if(svgs.length||isLab(p)){
+    h+='<div class="tools">'+(svgs.length?`<button data-zoom="${svgs[0]}">Agrandir le schéma</button>`:'')+
+       (isLab(p)?`<button class="${done[p.id]?'':'pri'}" id="dn">${done[p.id]?'✓ Terminé (annuler)':'Marquer ce lab comme terminé'}</button>`:'')+'</div>';
+  }
+  h+=`<div class="doc">${p.html}</div>`;
+  if(p.sol.length){
+    h+=`<div class="sol"><h2>Solution — configurations</h2><p>À ouvrir seulement après avoir terminé le lab. Chaque bloc se colle tel quel dans la CLI de l'équipement.</p>`+
+      p.sol.map((s,i)=>`<details><summary>${esc(s.name)}</summary><div class="row"><span></span><button data-copy="${i}">Copier</button></div><pre><code>${esc(s.text)}</code></pre></details>`).join('')+'</div>';
+  }
+  const pv=P[p.i-1], nx=P[p.i+1];
+  h+=`<div class="pn">${pv?`<a href="#${pv.id}"><small>← Précédent</small>${esc(pv.title)}</a>`:'<span></span>'}${nx?`<a class="nx" href="#${nx.id}"><small>Suivant →</small>${esc(nx.title)}</a>`:''}</div>`;
+  main.innerHTML=h; main.querySelectorAll('a[data-dead]').forEach(a=>a.removeAttribute('href'));
+  window.scrollTo(0,0); mark(); main.focus?.();
+}
+main.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom],.topo'); if(z){openZoom(z.dataset.zoom||z.dataset.k);return}
+  const c=e.target.closest('[data-copy]'); if(c){const t=byId[cur()].sol[+c.dataset.copy].text;navigator.clipboard?.writeText(t).then(()=>{c.textContent='Copié ✓'},()=>{c.textContent='Sélectionnez le texte'})}
+  if(e.target.id==='dn'){const id=cur();done[id]?delete done[id]:done[id]=1;save();drawNav();show()}
+});
+const zoom=document.getElementById('zoom');
+function openZoom(k){document.getElementById('zc').innerHTML=D.svgs[k];zoom.style.display='block'}
+document.getElementById('zx').onclick=()=>zoom.style.display='none';
+zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.style.display='none'});
+addEventListener('keydown',e=>{if(e.key==='Escape')zoom.style.display='none'});
+pick.onchange=()=>location.hash=pick.value;
+q.oninput=drawNav;
+addEventListener('hashchange',show);
+drawNav(); show();
+}
+</script>
+</body>
+</html>

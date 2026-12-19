@@ -1,5 +1,9 @@
 # Lab 5.5 — VPN IPsec site-à-site
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 2 h · **Blueprint** 5.5
 
 ## 🎯 Objectifs

@@ -1,5 +1,9 @@
 # Lab 1.4 — IPv6 : adressage et configuration
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 1 h 30 · **Blueprint** 1.8, 1.9, 1.10
 
 ## 🎯 Objectifs

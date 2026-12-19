@@ -1,5 +1,9 @@
 # Lab 3.4 — OSPFv2 multi-accès : élection DR/BDR
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 1 h 30 · **Blueprint** 3.4
 
 ## 🎯 Objectifs

@@ -1,5 +1,9 @@
 # Lab 4.1 — DHCP : serveur IOS, serveur dédié, relais et client
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 1 h 30 · **Blueprint** 4.3, 4.6
 
 Topologie : **Services** (`services-base.pkt`).

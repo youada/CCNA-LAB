@@ -1,5 +1,9 @@
 # Lab 2.7 — WLAN : WLC + Lightweight AP, WPA2-PSK, un VLAN par SSID
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 2 h · **Blueprint** 1.11, 2.6, 2.7, 2.9, 5.10
 
 ## 🎯 Objectifs

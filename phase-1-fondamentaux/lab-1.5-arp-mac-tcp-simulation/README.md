@@ -1,5 +1,9 @@
 # Lab 1.5 — ARP, table MAC, TCP/UDP en mode Simulation
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 1 h 30 · **Blueprint** 1.5, 1.13
 
 ## 🎯 Objectifs

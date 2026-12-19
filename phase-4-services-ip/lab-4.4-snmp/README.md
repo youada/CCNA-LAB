@@ -1,5 +1,9 @@
 # Lab 4.4 — SNMP
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 1 h · **Blueprint** 4.4
 
 Topologie : **Services**.

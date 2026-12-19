@@ -1,5 +1,10 @@
 # Lab 7.2 — Pannes couche 3
 
+![Topologie A](images/topologie-A.png)
+![Topologie B](images/topologie-B.png)
+
+> Schéma vectoriel : `images/topologie-A.svg` · Version web : ouvrez `site/index.html`.
+
 ---
 ## T06 — "PC2 ne sort pas de son réseau" (base : lab 3.3)
 **Symptôme** : PC2 ping sa passerelle 10.2.0.1 mais rien au-delà ; les autres PC vont bien.

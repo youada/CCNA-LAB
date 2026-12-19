@@ -1,5 +1,9 @@
 # Lab 1.1 — Premier réseau & câblage
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 1 h · **Blueprint** 1.1, 1.2, 1.3, 1.4
 
 ## 🎯 Objectifs

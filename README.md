@@ -6,6 +6,7 @@
 ![CCNA](https://img.shields.io/badge/Certification-CCNA%20200--301-0b6e4f)
 ![Labs](https://img.shields.io/badge/Labs-35%2B-orange)
 ![Langue](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)
+![Licence](https://img.shields.io/badge/Licence-MIT-lightgrey)
 
 ---
 
@@ -24,6 +25,30 @@ Le dépôt inclut un **simulateur hors ligne** : construisez une topologie, conf
 | ![Ping et tracert réussis entre deux VLAN](simulateur/images/inter-vlan.png) | ![Ticket de panne et ping vers Internet en échec](simulateur/images/panne-mystere.png) | ![Liste des labs guidés](simulateur/images/liste-labs.png) |
 
 **Pour l'essayer :** téléchargez le dépôt (*Code → Download ZIP*), décompressez-le, puis ouvrez `simulateur/index.html`. STP, EtherChannel, HSRP et IPv6, entre autres, ne sont pas simulés : voir la [documentation du simulateur](simulateur/README.md).
+
+## 📖 Consulter les labs sans rien installer
+- 🌍 **En ligne** : [youada.github.io/CCNA-LAB](https://youada.github.io/CCNA-LAB/) (GitHub Pages)
+- 💻 **Hors ligne** : ouvrez **`site/index.html`** (double-clic)
+
+Tous les labs avec leur **schéma de topologie**, l'énoncé, les vérifications et les solutions, navigables lab par lab.
+
+![Topologie du projet final NetCorp](capstone-entreprise/images/topologie.png)
+
+## 📊 Le projet en chiffres
+
+| 7 phases | 37 labs | 15 pannes à diagnostiquer | 1 projet final multi-sites | 8 semaines de révision |
+|:---:|:---:|:---:|:---:|:---:|
+
+## 💼 Compétences démontrées
+
+- **Switching** : VLAN, trunk 802.1Q, routage inter-VLAN (ROAS et SVI), Rapid PVST+, EtherChannel LACP/PAgP, CDP/LLDP
+- **Routage** : statique IPv4/IPv6, routes flottantes, OSPFv2 (point-à-point et multi-accès DR/BDR), redondance HSRP
+- **Services IP** : DHCP et relais, NAT/PAT, NTP, DNS, Syslog, SNMP, QoS, SSH, TFTP/FTP
+- **Sécurité** : durcissement des équipements, ACL standard et étendues, port-security, DHCP snooping, DAI, AAA RADIUS/TACACS+, VPN IPsec, WPA2-Enterprise
+- **Sans-fil** : WLC, LAP, WLAN sécurisés
+- **Automatisation** : API REST/JSON, contrôleur SDN, Python, Jinja2, Ansible, Netmiko, Terraform
+- **Développement** : simulateur réseau en JavaScript (parseur IOS, moteur L2/L3) exécuté dans le navigateur
+- **Méthode** : plan d'adressage VLSM, dossier de conception, plan de tests, troubleshooting structuré et journal d'incident
 
 ## 🎯 Objectifs
 
@@ -92,6 +117,8 @@ Chaque `README.md` de lab suit le même format :
 ## 🧰 Outils Python inclus
 - [`tools/subnet_quiz.py`](tools/subnet_quiz.py) : quiz de subnetting chronométré
 - [`tools/generate_configs.py`](tools/generate_configs.py) : génération de configs IOS depuis YAML + Jinja2 (*infrastructure as code*)
+- [`tools/diagrams/`](tools/diagrams/) : moteur qui dessine les schémas de topologie (SVG/PNG) à partir de `topologies.py`
+- [`tools/site/build_site.py`](tools/site/build_site.py) : génère le site `site/index.html`
 - [`pt_controller_client.py`](phase-6-automatisation/lab-6.2-controleur-sdn/solution/pt_controller_client.py) : inventaire via l'API REST du contrôleur SDN de Packet Tracer
 
 ## 📚 Documentation

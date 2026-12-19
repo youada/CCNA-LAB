@@ -1,5 +1,9 @@
 # Lab 6.3 — Python dans Packet Tracer : piloter le contrôleur
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 1 h 30 · **Blueprint** 6.5, 6.7
 
 Prérequis : lab 6.2 terminé (contrôleur 10.10.99.254 opérationnel, compte `cisco` / `cisco123!`).

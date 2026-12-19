@@ -1,5 +1,9 @@
 # Lab 1.2 — Navigation IOS & configuration de base
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 1 h 30 · **Blueprint** 2.8, 5.3
 
 ## 🎯 Objectifs

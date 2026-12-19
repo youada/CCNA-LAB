@@ -1,5 +1,9 @@
 # Lab 4.2 — NAT statique, NAT dynamique et PAT
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 1 h 30 · **Blueprint** 1.7, 4.1
 
 Topologie : **Services** (après le lab 4.1).

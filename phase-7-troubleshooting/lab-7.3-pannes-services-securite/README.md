@@ -1,5 +1,9 @@
 # Lab 7.3 — Pannes services & sécurité (base : topologie Services après la Phase 5)
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 ---
 ## T11 — "Les PC du VLAN 10 ont une adresse en 169.254.x.x"
 ```

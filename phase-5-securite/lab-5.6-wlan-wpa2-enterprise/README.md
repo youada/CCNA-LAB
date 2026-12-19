@@ -1,5 +1,9 @@
 # Lab 5.6 — WLAN WPA2-Enterprise (802.1X + RADIUS)
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 1 h 30 · **Blueprint** 1.11, 2.9, 5.9, 5.10
 
 Topologie : reprenez le **lab 2.7** (DSW1 + WLC1 + LAP1/LAP2) et ajoutez un serveur **SRV-RADIUS** (Server-PT) sur DSW1 G1/0/11, VLAN 99, IP 192.168.99.50/24, GW 192.168.99.1.

@@ -1,5 +1,9 @@
 # Lab 1.3 — Adressage IPv4 & subnetting VLSM
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟢 · **Durée** 2 h · **Blueprint** 1.6, 1.7, 1.10
 
 ## 🎯 Objectifs

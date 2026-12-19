@@ -1,5 +1,9 @@
 # Lab 5.1 — Concepts de sécurité & durcissement des équipements
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 1 h 30 · **Blueprint** 5.1, 5.2, 5.3, 5.4
 
 ## 📖 Partie théorique (à savoir pour l'examen)

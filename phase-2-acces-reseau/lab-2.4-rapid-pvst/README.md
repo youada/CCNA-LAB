@@ -1,5 +1,9 @@
 # Lab 2.4 — Spanning Tree : Rapid PVST+
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 2 h · **Blueprint** 2.5
 
 ## 🎯 Objectifs

@@ -1,5 +1,9 @@
 # Lab 4.6 — QoS : classification, marquage, files d'attente, policing/shaping
 
+![Topologie](images/topologie.png)
+
+> Schéma vectoriel : `images/topologie.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟠 · **Durée** 1 h 30 · **Blueprint** 4.7
 
 > ⚠️ Le support QoS de Packet Tracer est **partiel** (selon la version, certaines commandes MQC sont refusées). Ce lab combine une partie conceptuelle (indispensable pour l'examen, qui interroge surtout sur les *concepts*) et une partie pratique. Si une commande est refusée par PT, conservez-la comme exercice papier : la syntaxe est celle d'IOS réel.

@@ -1,5 +1,10 @@
 # Lab 2.3 — Routage inter-VLAN : Router-on-a-Stick puis switch L3
 
+![Topologie A](images/topologie-A.png)
+![Topologie B](images/topologie-B.png)
+
+> Schéma vectoriel : `images/topologie-A.svg` · Version web : ouvrez `site/index.html`.
+
 **Niveau** 🟡 · **Durée** 2 h · **Blueprint** 2.1, 3.1
 
 ## 🎯 Objectifs
